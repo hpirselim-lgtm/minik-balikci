@@ -1,74 +1,137 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#062b49">
-<title>Minik Balıkçı</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#061d32"><title>Minik Balıkçı • Kıyı Avı</title>
 <style>
-:root{--sea:#087eaa;--deep:#062b49;--sand:#f6d58a;--ink:#12324a}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:white;background:linear-gradient(180deg,#8cdef2 0%,#b9eff2 34%,#087eaa 35%,#03466f 100%);min-height:100vh;overflow-x:hidden}
-.wrap{max-width:720px;margin:auto;padding:16px}
-header{text-align:center;padding:10px 0 14px}h1{font-size:clamp(30px,8vw,48px);margin:0;color:#07395b;text-shadow:0 2px #fff8}header p{margin:5px 0;color:#164b66;font-weight:600}
-.stats{display:flex;gap:10px;justify-content:center;margin:8px 0 14px}.pill{background:#ffffffdf;color:#07395b;border-radius:16px;padding:9px 15px;font-weight:800;box-shadow:0 3px 0 #07547733}
-.scene{height:300px;border:5px solid #fff9;border-radius:26px;position:relative;overflow:hidden;background:linear-gradient(#76d9ec 0 22%,#159bc0 22% 100%);box-shadow:0 12px 28px #00324d55}
-.sun{position:absolute;right:35px;top:20px;width:52px;height:52px;border-radius:50%;background:#ffe27a;box-shadow:0 0 0 10px #ffe27a33}
-.cloud{position:absolute;top:35px;left:35px;font-size:35px}.waterline{position:absolute;top:65px;left:0;right:0;border-top:3px dashed #c7f8ff88}
-.fish{position:absolute;font-size:38px;filter:drop-shadow(0 3px 2px #00354a55);animation:swim 5s ease-in-out infinite alternate}
-.f1{top:105px;left:12%;animation-delay:-1s}.f2{top:190px;right:15%;animation-delay:-3s}.f3{top:145px;left:65%;font-size:30px;animation-delay:-2s}
-@keyframes swim{from{transform:translateX(-12px) scaleX(1)}to{transform:translateX(22px) scaleX(-1)}}
-.boat{position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:72px;z-index:2}
-.float{position:absolute;top:80px;left:50%;font-size:28px;transform:translateX(-50%);z-index:3;transition:top .5s}
-.splash{position:absolute;inset:0;display:grid;place-items:center;font-size:58px;pointer-events:none;opacity:0;transition:opacity .2s}.splash.show{opacity:1}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
-button{border:0;border-radius:17px;padding:16px 12px;font-size:17px;font-weight:900;cursor:pointer;color:#07395b;background:var(--sand);box-shadow:0 5px 0 #c39745;touch-action:manipulation}
-button:active{transform:translateY(3px);box-shadow:0 2px 0 #c39745}button:disabled{opacity:.55;cursor:not-allowed}
-#cast{background:#fff;color:#075477;box-shadow:0 5px 0 #b6dce6}#action{background:#ffdf75}
-.message{min-height:54px;text-align:center;background:#ffffffeb;color:#07395b;border-radius:16px;padding:14px;font-weight:800;line-height:1.4}
-.collection{margin-top:16px;background:#ffffffeb;color:#07395b;border-radius:20px;padding:14px}.collection h2{margin:0 0 10px;font-size:19px}.catchlist{display:flex;gap:8px;flex-wrap:wrap}.catch{background:#dff6f8;border-radius:12px;padding:8px 10px;font-weight:700}
-footer{text-align:center;color:#164b66;font-size:12px;padding:16px}
-@media(max-width:420px){.scene{height:270px}.controls button{font-size:15px;padding:15px 8px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header><h1>🐟 Minik Balıkçı</h1><p> oltanı hazırla, balıkları yakala!</p></header>
-<div class="stats"><div class="pill">⭐ Puan: <span id="score">0</span></div><div class="pill">🎣 Yakalanan: <span id="count">0</span></div></div>
-<section class="scene" aria-label="Deniz ve balıklar">
-<div class="sun"></div><div class="cloud">☁️</div><div class="waterline"></div>
-<div class="boat">🛶</div><div class="float" id="float">🟠</div>
-<div class="fish f1">🐠</div><div class="fish f2">🐟</div><div class="fish f3">🐡</div>
-<div class="splash" id="splash">💦🐟💦</div>
+:root{--bg:#071d30;--panel:#102d43;--panel2:#173c54;--text:#eaf7ff;--muted:#a9c5d5;--gold:#ffd36b;--blue:#43c6e8;--green:#66d69a;--red:#ff7373}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b5872,#071d30 65%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}.app{max-width:780px;margin:auto;padding:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}h1{font-size:clamp(22px,5vw,32px);margin:0}header small{color:var(--muted)}.wallet{background:#24465b;border:1px solid #42657a;border-radius:13px;padding:8px 12px;font-weight:800;color:var(--gold);white-space:nowrap}
+.scene{height:270px;border-radius:20px;overflow:hidden;position:relative;border:1px solid #4e91a9;background:linear-gradient(#8bc9d5 0%,#bad9d5 25%,#2b8fa7 26%,#075273 60%,#032c4b 100%);box-shadow:0 14px 35px #0005}
+.sky{position:absolute;inset:0 0 74% 0;background:linear-gradient(#7bc4df,#c3e5df)}.sun{position:absolute;right:9%;top:14px;width:42px;height:42px;border-radius:50%;background:#ffe9a0;box-shadow:0 0 28px #fff1a8}.horizon{position:absolute;top:25%;height:3px;left:0;right:0;background:#e1f8e8aa}.coast{position:absolute;bottom:0;left:0;right:0;height:28px;background:linear-gradient(90deg,#394c42,#8a7755,#314b42)}.rock{position:absolute;bottom:18px;left:0;width:23%;height:52px;background:#586b65;clip-path:polygon(0 100%,12% 35%,31% 55%,52% 0,75% 42%,100% 100%)}.rod{position:absolute;right:8%;top:18px;font-size:52px;transform:rotate(-17deg);filter:drop-shadow(2px 3px 2px #123)}.line{position:absolute;right:19%;top:60px;width:1px;height:145px;background:#e6ffffaa;transform:rotate(-3deg);transform-origin:top}.bobber{position:absolute;right:18%;top:195px;font-size:20px;transition:top .2s}.underwater{position:absolute;inset:28% 0 0;background:linear-gradient(180deg,#1685a0aa,#022844cc)}.fishshadow{position:absolute;font-size:32px;opacity:.6;filter:drop-shadow(0 3px 4px #001)}.fs1{top:45%;left:18%;animation:swim 7s infinite alternate}.fs2{top:68%;right:18%;animation:swim 5s infinite alternate-reverse}.fs3{top:52%;left:65%;font-size:25px;animation:swim 8s infinite alternate}
+@keyframes swim{to{transform:translateX(35px) scaleX(-1)}}
+.sceneStatus{position:absolute;left:12px;top:10px;background:#061d30b8;border:1px solid #ffffff33;border-radius:10px;padding:6px 9px;font-size:12px;font-weight:800;z-index:3}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid #31546a;border-radius:16px;padding:12px}.panel label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.panel strong{font-size:15px}
+select{width:100%;border:1px solid #45677c;border-radius:10px;background:#09243a;color:white;padding:10px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.meter{background:#0d2a40;border:1px solid #294c62;border-radius:13px;padding:10px}.meter label{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}.track{height:10px;background:#294658;border-radius:20px;overflow:hidden}.fill{height:100%;width:0%;background:var(--green);border-radius:20px;transition:width .15s,background .15s}.meter b{display:block;font-size:12px;margin-top:5px}
+.message{background:#eaf7ff;color:#0a2a40;border-radius:13px;padding:12px;text-align:center;font-weight:750;min-height:48px;line-height:1.35}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.actions button{min-height:54px}
+button{border:0;border-radius:13px;padding:13px 10px;font-size:15px;font-weight:850;background:var(--gold);color:#172b38;box-shadow:0 4px 0 #b58b3c;touch-action:manipulation;cursor:pointer}button:active{transform:translateY(2px);box-shadow:0 2px 0 #b58b3c}button:disabled{opacity:.38;filter:grayscale(.5);cursor:not-allowed}button.secondary{background:#d8edf3;box-shadow:0 4px 0 #8eb4c2}button.danger{background:#ff9a8b;box-shadow:0 4px 0 #b75d56}
+.help{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 2px}.log{margin-top:12px}.log h2{font-size:17px;margin:0 0 8px}.catches{display:flex;gap:7px;flex-wrap:wrap}.catch{background:#1b4055;border:1px solid #365d72;padding:7px 9px;border-radius:10px;font-size:12px}.empty{color:var(--muted);font-size:13px}
+@media(max-width:430px){.app{padding:10px}.scene{height:245px}.stats{gap:6px}.meter{padding:8px 6px}.actions button{font-size:14px}.panel{padding:10px}}
+</style></head>
+<body><main class="app">
+<header><div><h1>🎣 Minik Balıkçı</h1><small>KIYI AVI • BALIKÇILIK SİMÜLASYONU</small></div><div class="wallet">⭐ <span id="score">0</span></div></header>
+<section class="scene">
+<div class="sky"></div><div class="sun"></div><div class="horizon"></div><div class="underwater"></div>
+<div class="fishshadow fs1">🐟</div><div class="fishshadow fs2">🐠</div><div class="fishshadow fs3">🐡</div>
+<div class="rock"></div><div class="rod">🎣</div><div class="line"></div><div class="bobber" id="bobber">🔴</div>
+<div class="sceneStatus" id="sceneStatus">MERA: KAYALIK KIYI</div><div class="coast"></div>
 </section>
-<div class="controls"><button id="cast">🎣 Oltayı At</button><button id="action" disabled>🪝 Balığı Çek!</button></div>
-<div class="message" id="message" role="status" aria-live="polite">Haydi balık tutmaya başlayalım! Oltayı at.</div>
-<section class="collection"><h2>🏆 Balık Koleksiyonum</h2><div class="catchlist" id="collection"><span>Henüz balık yakalamadın.</span></div></section>
-<footer>Minik Balıkçı • İyi eğlenceler!</footer>
+<div class="grid">
+<div class="panel"><label>YEM SEÇİMİ</label><select id="bait"><option value="worm">Boru kurdu</option><option value="shrimp">Karides</option><option value="mussel">Midye</option><option value="squid">Kalamar</option></select></div>
+<div class="panel"><label>AV BÖLGESİ</label><select id="spot"><option value="rock">Kayalık kıyı</option><option value="sand">Kumluk kıyı</option><option value="harbor">Liman / mendirek</option></select></div>
 </div>
+<div class="stats">
+<div class="meter"><label>MİSİNA GERGİNLİĞİ</label><div class="track"><div class="fill" id="tensionFill"></div></div><b id="tensionText">Güvenli</b></div>
+<div class="meter"><label>BALIK DİRENCİ</label><div class="track"><div class="fill" id="staminaFill"></div></div><b id="staminaText">—</b></div>
+<div class="meter"><label>KIYIYA MESAFE</label><div class="track"><div class="fill" id="distanceFill"></div></div><b id="distanceText">Atış bekliyor</b></div>
+</div>
+<div class="message" id="message" aria-live="polite">Yemini ve av bölgesini seç. Sonra oltanı denize at.</div>
+<div class="actions">
+<button id="cast">🎯 Oltayı At</button><button id="hook" class="secondary" disabled>🪝 Tasmalama Yap</button>
+<button id="reel" disabled>↩️ Misinayı Sar (Basılı Tut)</button><button id="loose" class="secondary" disabled>〰️ Kalama Ver</button>
+</div>
+<div class="help">İpucu: Balık vurduğunda kısa süre içinde tasmalama yap. Mücadelede gerginliği orta seviyede tut. Balık asıldığında kalama ver; yorulduğunda misinayı sar. Kırmızı bölge misinanın kopma riskidir.</div>
+<section class="panel log"><h2>🐟 Yakalanan Balıklar</h2><div class="catches" id="catches"><span class="empty">Henüz balık yakalamadın.</span></div></section>
+</main>
 <script>
-const $=id=>document.getElementById(id);
-let score=0,count=0,state="ready",biteTimer=null,resetTimer=null;
-const fishTypes=[{name:"Çipura",emoji:"🐟",points:10},{name:"Palyaço Balığı",emoji:"🐠",points:15},{name:"Balon Balığı",emoji:"🐡",points:20},{name:"Altın Balık",emoji:"🐠",points:30}];
-function say(t){$("message").textContent=t}
-function clearTimers(){clearTimeout(biteTimer);clearTimeout(resetTimer)}
-function ready(){clearTimers();state="ready";$("cast").disabled=false;$("action").disabled=true;$("float").style.top="80px";$("splash").classList.remove("show")}
-$("cast").addEventListener("click",()=>{
- if(state!=="ready")return;
- state="waiting";$("cast").disabled=true;$("action").disabled=true;$("float").style.top="210px";say("Oltan suda... Sabırla bekle! 🫧");
+const el=id=>document.getElementById(id);
+const species=[
+{name:"İstavrit",emoji:"🐟",weight:[0.12,0.45],power:22,stamina:30,baits:["worm","shrimp"],spots:["harbor","sand"],points:12},
+{name:"Çipura",emoji:"🐠",weight:[0.25,1.8],power:42,stamina:48,baits:["worm","mussel","shrimp"],spots:["sand","rock"],points:28},
+{name:"Eşkina",emoji:"🐟",weight:[0.4,3.5],power:68,stamina:66,baits:["worm","shrimp"],spots:["rock","harbor"],points:45},
+{name:"Levrek",emoji:"🐟",weight:[0.35,4.5],power:78,stamina:75,baits:["worm","squid","shrimp"],spots:["sand","rock","harbor"],points:55}
+];
+let state="ready",fish=null,score=0,stamina=0,tension=12,distance=100,tick=null,biteTimer=null,hookWindow=null,holdReel=false,holdLoose=false,fishRun=0,castCount=0;
+const baitNames={worm:"Boru kurdu",shrimp:"Karides",mussel:"Midye",squid:"Kalamar"};
+const spotNames={rock:"Kayalık kıyı",sand:"Kumluk kıyı",harbor:"Liman / mendirek"};
+function say(t){el("message").textContent=t}
+function buttons(){el("cast").disabled=state!=="ready";el("hook").disabled=state!=="bite";el("reel").disabled=state!=="fight";el("loose").disabled=state!=="fight"}
+function bars(){
+ el("tensionFill").style.width=Math.max(0,Math.min(100,tension))+"%";
+ el("tensionFill").style.background=tension>82?"#ff6262":tension>68?"#ffd36b":"#66d69a";
+ el("tensionText").textContent=tension>82?"TEHLİKE!":tension>68?"Yüksek":"Güvenli";
+ el("staminaFill").style.width=Math.max(0,stamina)+"%";el("staminaText").textContent=state==="fight"?Math.round(stamina)+"%":"—";
+ el("distanceFill").style.width=(100-distance)+"%";el("distanceText").textContent=state==="fight"?Math.round(distance)+" m":"Atış bekliyor";
+}
+function stop(){clearInterval(tick);clearTimeout(biteTimer);clearTimeout(hookWindow);holdReel=false;holdLoose=false}
+function reset(msg){stop();state="ready";fish=null;stamina=0;tension=12;distance=100;el("bobber").style.top="195px";say(msg||"Yeni bir av için oltanı atabilirsin.");buttons();bars()}
+function chooseFish(){
+ const spot=el("spot").value,bait=el("bait").value;
+ let pool=species.filter(f=>f.spots.includes(spot)&&f.baits.includes(bait));
+ if(!pool.length)pool=species.filter(f=>f.spots.includes(spot));
+ // Smaller fish are more common; stronger species remain possible.
+ const weights=pool.map(f=>f.name==="İstavrit"?5:f.name==="Çipura"?3:f.name==="Eşkina"?2:1.5);
+ let r=Math.random()*weights.reduce((a,b)=>a+b,0);
+ for(let i=0;i<pool.length;i++){r-=weights[i];if(r<=0)return pool[i]}
+ return pool[0];
+}
+el("spot").addEventListener("change",()=>el("sceneStatus").textContent="MERA: "+spotNames[el("spot").value].toLocaleUpperCase("tr-TR"));
+el("cast").addEventListener("click",()=>{
+ if(state!=="ready")return;state="waiting";castCount++;buttons();el("bobber").style.top="215px";
+ say("Yem suya indi. Misina boşluğunu al ve bekle...");bars();
+ const delay=5000+Math.random()*9000;
  biteTimer=setTimeout(()=>{
   if(state!=="waiting")return;
-  state="bite";$("action").disabled=false;$("float").style.top="185px";$("splash").classList.add("show");say("🐟 Balık ısırdı! Hemen 'Balığı Çek' düğmesine bas!");
-  biteTimer=setTimeout(()=>{if(state==="bite"){say("Ah, balık kaçtı! Tekrar deneyelim.");ready()}},4500);
- },1800+Math.random()*3500);
+  fish=chooseFish();state="bite";el("bobber").style.top="203px";buttons();
+  say("⚠️ Oltaya vuruş var! "+fish.name+" yemi aldı. Şimdi tasmalama yap!");
+  hookWindow=setTimeout(()=>{if(state==="bite")reset("Balık yemi aldı ama zamanında tasmalayamadın. Bir daha dene.")},2600);
+ },delay);
 });
-$("action").addEventListener("click",()=>{
- if(state!=="bite")return;
- clearTimers();const f=fishTypes[Math.floor(Math.random()*fishTypes.length)];
- score+=f.points;count++;$("score").textContent=score;$("count").textContent=count;
- const item=document.createElement("span");item.className="catch";item.textContent=f.emoji+" "+f.name;$("collection").prepend(item);
- $("splash").classList.add("show");$("float").style.top="80px";say("Harika! "+f.name+" yakaladın. +"+f.points+" puan! 🎉");
- state="caught";$("action").disabled=true;resetTimer=setTimeout(ready,1700);
+el("hook").addEventListener("click",()=>{
+ if(state!=="bite")return;clearTimeout(hookWindow);
+ const bait=el("bait").value;
+ // Hook success chance based on timing and bait match.
+ if(Math.random()<.12){reset("Balık yemi bırakıp kaçtı. Vuruşu biraz daha bekleyip tasmalamayı dene.");return}
+ state="fight";stamina=fish.stamina;tension=30;distance=100;fishRun=0;buttons();
+ say("🎣 Tasman oturdu! "+fish.name+" mücadele ediyor. Gerginliği kontrol et.");
+ tick=setInterval(fightStep,350);bars();
 });
-</script>
-</body>
-</html>
+function fightStep(){
+ if(state!=="fight")return;
+ const reeling=holdReel,loose=holdLoose;
+ fishRun=Math.max(0,fishRun-1);
+ if(Math.random()<.17)fishRun=2+Math.random()*3;
+ if(reeling){
+  if(fishRun>0){tension+=fish.power*.11;distance+=.3;stamina-=.25}
+  else{tension+=fish.power*.035;distance-=1.35;stamina-=1.7}
+ }else if(loose){
+  tension-=8;distance+=fishRun>0?.5:.12;stamina-=fishRun>0?.2:.05;
+ }else{
+  tension-=2.8;
+  if(fishRun>0){distance+=.5;stamina-=.25}
+ }
+ tension=Math.max(0,Math.min(110,tension));
+ if(tension>100){reset("💥 Misina koptu! Balık çok sert asıldı. Balık kaçtı.");return}
+ if(tension<4&&distance<90){distance+=.65;stamina+=.1}
+ if(stamina<=0||distance<=0){
+  const kg=(fish.weight[0]+Math.random()*(fish.weight[1]-fish.weight[0])).toFixed(2);
+  score+=fish.points+Math.round(Number(kg)*8);el("score").textContent=score;
+  const item=document.createElement("span");item.className="catch";item.textContent=fish.emoji+" "+fish.name+" • "+kg+" kg";el("catches").prepend(item);
+  reset("🏆 Kıyıya aldın! "+fish.name+" ("+kg+" kg). Güzel av!");
+  return;
+ }
+ if(distance>125){reset("Balık oltadan kurtuldu ve açığa kaçtı. Mücadeleyi dengeli yönetmelisin.");return}
+ if(tension>82)say("🚨 Misina çok gerildi! Sarma işlemini bırak, kalama ver.");
+ else if(fishRun>0)say("Balık sert asılıyor! Kalama vererek ani yükü azalt.");
+ else if(reeling)say("Balık yoruluyor. Kontrollü şekilde misinayı sar.");
+ else if(loose)say("Kalama veriyorsun. Balığın ani atağı sakinleşsin.");
+ else say("Balıkla mücadele sürüyor. Gerginliği izle; gerektiğinde sar, gerektiğinde kalama ver.");
+ bars();
+}
+function bindHold(id,key){const b=el(id);b.addEventListener("pointerdown",e=>{e.preventDefault();if(state==="fight"){window[key]=true}});["pointerup","pointercancel","pointerleave"].forEach(ev=>b.addEventListener(ev,()=>window[key]=false))}
+bindHold("reel","holdReel");bindHold("loose","holdLoose");
+document.addEventListener("visibilitychange",()=>{if(document.hidden){holdReel=false;holdLoose=false}});
+bars();buttons();
+</script></body></html>
