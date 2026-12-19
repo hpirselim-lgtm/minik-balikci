@@ -105,7 +105,7 @@ function fightStep(){
  if(Math.random()<.17)fishRun=2+Math.random()*3;
  if(reeling){
   if(fishRun>0){tension+=fish.power*.11;distance+=.3;stamina-=.25}
-  else{tension+=fish.power*.035;distance-=1.35;stamina-=1.7}
+  else{tension+=fish.power*.035;distance-=1.35;stamina-=1.0}
  }else if(loose){
   tension-=8;distance+=fishRun>0?.5:.12;stamina-=fishRun>0?.2:.05;
  }else{
@@ -130,7 +130,7 @@ function fightStep(){
  else say("Balıkla mücadele sürüyor. Gerginliği izle; gerektiğinde sar, gerektiğinde kalama ver.");
  bars();
 }
-function bindHold(id,key){const b=el(id);b.addEventListener("pointerdown",e=>{e.preventDefault();if(state==="fight"){window[key]=true}});["pointerup","pointercancel","pointerleave"].forEach(ev=>b.addEventListener(ev,()=>window[key]=false))}
+function bindHold(id,key){const b=el(id);b.addEventListener("pointerdown",e=>{e.preventDefault();if(state==="fight"){if(key==="holdReel")holdReel=true;else holdLoose=true}});["pointerup","pointercancel","pointerleave"].forEach(ev=>b.addEventListener(ev,()=>{if(key==="holdReel")holdReel=false;else holdLoose=false}))}
 bindHold("reel","holdReel");bindHold("loose","holdLoose");
 document.addEventListener("visibilitychange",()=>{if(document.hidden){holdReel=false;holdLoose=false}});
 bars();buttons();
