@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#062b49">
+<title>Minik Balıkçı</title>
+<style>
+:root{--sea:#087eaa;--deep:#062b49;--sand:#f6d58a;--ink:#12324a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:white;background:linear-gradient(180deg,#8cdef2 0%,#b9eff2 34%,#087eaa 35%,#03466f 100%);min-height:100vh;overflow-x:hidden}
+.wrap{max-width:720px;margin:auto;padding:16px}
+header{text-align:center;padding:10px 0 14px}h1{font-size:clamp(30px,8vw,48px);margin:0;color:#07395b;text-shadow:0 2px #fff8}header p{margin:5px 0;color:#164b66;font-weight:600}
+.stats{display:flex;gap:10px;justify-content:center;margin:8px 0 14px}.pill{background:#ffffffdf;color:#07395b;border-radius:16px;padding:9px 15px;font-weight:800;box-shadow:0 3px 0 #07547733}
+.scene{height:300px;border:5px solid #fff9;border-radius:26px;position:relative;overflow:hidden;background:linear-gradient(#76d9ec 0 22%,#159bc0 22% 100%);box-shadow:0 12px 28px #00324d55}
+.sun{position:absolute;right:35px;top:20px;width:52px;height:52px;border-radius:50%;background:#ffe27a;box-shadow:0 0 0 10px #ffe27a33}
+.cloud{position:absolute;top:35px;left:35px;font-size:35px}.waterline{position:absolute;top:65px;left:0;right:0;border-top:3px dashed #c7f8ff88}
+.fish{position:absolute;font-size:38px;filter:drop-shadow(0 3px 2px #00354a55);animation:swim 5s ease-in-out infinite alternate}
+.f1{top:105px;left:12%;animation-delay:-1s}.f2{top:190px;right:15%;animation-delay:-3s}.f3{top:145px;left:65%;font-size:30px;animation-delay:-2s}
+@keyframes swim{from{transform:translateX(-12px) scaleX(1)}to{transform:translateX(22px) scaleX(-1)}}
+.boat{position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:72px;z-index:2}
+.float{position:absolute;top:80px;left:50%;font-size:28px;transform:translateX(-50%);z-index:3;transition:top .5s}
+.splash{position:absolute;inset:0;display:grid;place-items:center;font-size:58px;pointer-events:none;opacity:0;transition:opacity .2s}.splash.show{opacity:1}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+button{border:0;border-radius:17px;padding:16px 12px;font-size:17px;font-weight:900;cursor:pointer;color:#07395b;background:var(--sand);box-shadow:0 5px 0 #c39745;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #c39745}button:disabled{opacity:.55;cursor:not-allowed}
+#cast{background:#fff;color:#075477;box-shadow:0 5px 0 #b6dce6}#action{background:#ffdf75}
+.message{min-height:54px;text-align:center;background:#ffffffeb;color:#07395b;border-radius:16px;padding:14px;font-weight:800;line-height:1.4}
+.collection{margin-top:16px;background:#ffffffeb;color:#07395b;border-radius:20px;padding:14px}.collection h2{margin:0 0 10px;font-size:19px}.catchlist{display:flex;gap:8px;flex-wrap:wrap}.catch{background:#dff6f8;border-radius:12px;padding:8px 10px;font-weight:700}
+footer{text-align:center;color:#164b66;font-size:12px;padding:16px}
+@media(max-width:420px){.scene{height:270px}.controls button{font-size:15px;padding:15px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>🐟 Minik Balıkçı</h1><p> oltanı hazırla, balıkları yakala!</p></header>
+<div class="stats"><div class="pill">⭐ Puan: <span id="score">0</span></div><div class="pill">🎣 Yakalanan: <span id="count">0</span></div></div>
+<section class="scene" aria-label="Deniz ve balıklar">
+<div class="sun"></div><div class="cloud">☁️</div><div class="waterline"></div>
+<div class="boat">🛶</div><div class="float" id="float">🟠</div>
+<div class="fish f1">🐠</div><div class="fish f2">🐟</div><div class="fish f3">🐡</div>
+<div class="splash" id="splash">💦🐟💦</div>
+</section>
+<div class="controls"><button id="cast">🎣 Oltayı At</button><button id="action" disabled>🪝 Balığı Çek!</button></div>
+<div class="message" id="message" role="status" aria-live="polite">Haydi balık tutmaya başlayalım! Oltayı at.</div>
+<section class="collection"><h2>🏆 Balık Koleksiyonum</h2><div class="catchlist" id="collection"><span>Henüz balık yakalamadın.</span></div></section>
+<footer>Minik Balıkçı • İyi eğlenceler!</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let score=0,count=0,state="ready",biteTimer=null,resetTimer=null;
+const fishTypes=[{name:"Çipura",emoji:"🐟",points:10},{name:"Palyaço Balığı",emoji:"🐠",points:15},{name:"Balon Balığı",emoji:"🐡",points:20},{name:"Altın Balık",emoji:"🐠",points:30}];
+function say(t){$("message").textContent=t}
+function clearTimers(){clearTimeout(biteTimer);clearTimeout(resetTimer)}
+function ready(){clearTimers();state="ready";$("cast").disabled=false;$("action").disabled=true;$("float").style.top="80px";$("splash").classList.remove("show")}
+$("cast").addEventListener("click",()=>{
+ if(state!=="ready")return;
+ state="waiting";$("cast").disabled=true;$("action").disabled=true;$("float").style.top="210px";say("Oltan suda... Sabırla bekle! 🫧");
+ biteTimer=setTimeout(()=>{
+  if(state!=="waiting")return;
+  state="bite";$("action").disabled=false;$("float").style.top="185px";$("splash").classList.add("show");say("🐟 Balık ısırdı! Hemen 'Balığı Çek' düğmesine bas!");
+  biteTimer=setTimeout(()=>{if(state==="bite"){say("Ah, balık kaçtı! Tekrar deneyelim.");ready()}},4500);
+ },1800+Math.random()*3500);
+});
+$("action").addEventListener("click",()=>{
+ if(state!=="bite")return;
+ clearTimers();const f=fishTypes[Math.floor(Math.random()*fishTypes.length)];
+ score+=f.points;count++;$("score").textContent=score;$("count").textContent=count;
+ const item=document.createElement("span");item.className="catch";item.textContent=f.emoji+" "+f.name;$("collection").prepend(item);
+ $("splash").classList.add("show");$("float").style.top="80px";say("Harika! "+f.name+" yakaladın. +"+f.points+" puan! 🎉");
+ state="caught";$("action").disabled=true;resetTimer=setTimeout(ready,1700);
+});
+</script>
+</body>
+</html>
